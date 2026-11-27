@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Take Quiz - Online Quiz</title>
+</head>
+<body>
+
+    <h1>Welcome to the Online Quiz</h1>
+
+    <h2>Answer the Questions Below</h2>
+
+    <form th:action="@{/submitAnswers}" method="post">
+
+        <div th:each="question : ${questions}">
+
+            <h3 th:text="${question.id + '. ' + question.questionText}">
+            </h3>
+
+            <div th:each="option : ${question.options}">
+
+                <input type="radio"
+                       th:id="${'question' + question.id + '_' + option}"
+                       th:name="${'question_' + question.id}"
+                       th:value="${option}"
+                       required>
+
+                <label th:for="${'question' + question.id + '_' + option}"
+                       th:text="${option}">
+                </label>
+
+                <br>
+
+            </div>
+
+            <br>
+
+        </div>
+
+        <button type="submit">Submit Answers</button>
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Online Quiz</title>
+</head>
+<body>
+
+    <h1>Welcome to the Online Quiz Application</h1>
+
+    <h2>Login</h2>
+
+    <form th:action="@{/login}" method="post">
+
+        <label for="username">Username:</label>
+        <input type="text"
+               id="username"
+               name="username"
+               required
+               minlength="3">
+
+        <br><br>
+
+        <label for="password">Password:</label>
+        <input type="password"
+               id="password"
+               name="password"
+               required
+               minlength="6">
+
+        <br><br>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>
+        Don't have an account?
+        <a th:href="@{/register}">Register here</a>
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Quiz - Admin</title>
+</head>
+<body>
+
+    <h1>Edit Quiz Question</h1>
+
+    <form th:action="@{/editQuiz}" method="post">
+
+
+
+        <label for="id">Question ID:</label>
+        <input type="number"
+               id="id"
+               name="id"
+               th:value="${question.id}"
+               readonly>
+
+        <br><br>
+
+        <label for="questionText">Question:</label>
+        <textarea id="questionText"
+                  name="questionText"
+                  required
+                  th:text="${question.questionText}"></textarea>
+
+        <br><br>
+
+        <h3>Answer Options</h3>
+
+        <div th:each="option, status : ${question.options}">
+            <label th:for="${'option' + status.index}">
+                Option <span th:text="${status.index + 1}"></span>:
+            </label>
+
+            <input type="text"
+                   name="options"
+                   th:id="${'option' + status.index}"
+                   th:value="${option}"
+                   required>
+
+            <br><br>
+        </div>
+
+        <label for="correctAnswer">Correct Answer:</label>
+        <input type="text"
+               id="correctAnswer"
+               name="correctAnswer"
+               th:value="${question.correctAnswer}"
+               required>
+
+        <br><br>
+
+        <button type="submit">Update Question</button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/quizList}">Back to Quiz List</a>
+
+</body>
+</html>

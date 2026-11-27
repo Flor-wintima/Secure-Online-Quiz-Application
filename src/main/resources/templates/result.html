@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Results - Online Quiz</title>
+</head>
+<body>
+
+<h1>Quiz Results</h1>
+
+<h2>Congratulations on completing the quiz!</h2>
+
+<p>Your Score:</p>
+
+<h2 th:text="${score + ' / ' + totalQuestions}">
+    0 / 0
+</h2>
+
+<p th:text="${'You scored ' + percentage + '%'}">
+    You scored 0%
+</p>
+
+<a th:href="@{/quiz}">Try Again</a>
+
+<br><br>
+
+<a th:href="@{/logout}">Logout</a>
+
+</body>
+</html>
